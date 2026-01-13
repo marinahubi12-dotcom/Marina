@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Marina, con todo mi amor 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 50%, #e0c3fc 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Corazones flotantes de fondo */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 25px;
+            opacity: 0;
+            animation: floatUp 15s infinite ease-in;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estrellas brillantes */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* PANTALLA DE SOBRE */
+        .envelope-screen {
+            max-width: 900px;
+            margin: 50px auto;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #f8f3ff, #f0e6ff);
+            border-radius: 15px;
+            box-shadow: 0 30px 100px rgba(142, 68, 173, 0.6);
+            border: 4px solid #d8b5ff;
+            cursor: pointer;
+            transition: all 0.6s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 120px rgba(142, 68, 173, 0.8);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(135deg, #d8b5ff, #c39bd3);
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            border-radius: 15px 15px 0 0;
+            z-index: 2;
+        }
+
+        .envelope-photo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 8px solid #d8b5ff;
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.8);
+            background: linear-gradient(135deg, #e0c3fc 0%, #d8b5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            overflow: hidden;
+            z-index: 3;
+            animation: photoGlow 3s infinite;
+        }
+
+        @keyframes photoGlow {
+            0%, 100% { 
+                box-shadow: 0 20px 60px rgba(142, 68, 173, 0.8);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% { 
+                box-shadow: 0 25px 80px rgba(142, 68, 173, 1), 0 0 100px rgba(216, 181, 255, 0.9);
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .envelope-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.6);
+            z-index: 4;
+            animation: sealPulse 2s infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .envelope-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #8e44ad;
+            font-size: 1.8em;
+            font-weight: bold;
+            z-index: 5;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            animation: textFloat 3s infinite;
+        }
+
+        @keyframes textFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .open-instruction {
+            text-align: center;
+            margin-top: 40px;
+            color: #8e44ad;
+            font-size: 1.5em;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .envelope-decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .envelope-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: heartFloat 4s infinite ease-in-out;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+        }
+
+        /* PANTALLA DE INTRODUCCIÓN */
+        .intro-screen {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            padding: 60px 50px;
+            text-align: center;
+            box-shadow: 0 30px 100px rgba(142, 68, 173, 0.6), 0 0 80px rgba(216, 181, 255, 0.4);
+            border: 4px solid #d8b5ff;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease-in;
+            display: none;
+        }
+
+        .intro-screen.active {
+            display: block;
+        }
+
+        .intro-screen::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #d8b5ff, #e0c3fc, #8ec5fc, #e0c3fc, #d8b5ff);
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderRotate 4s linear infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes borderRotate {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .corner-decoration {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.6;
+            animation: rotate 10s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .top-left { top: -15px; left: -15px; }
+        .top-right { top: -15px; right: -15px; }
+        .bottom-left { bottom: -15px; left: -15px; }
+        .bottom-right { bottom: -15px; right: -15px; }
+
+        .intro-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            margin: 0 auto 35px;
+            border: 8px solid #d8b5ff;
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.6), 0 0 80px rgba(216, 181, 255, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #e0c3fc 0%, #d8b5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            overflow: hidden;
+            position: relative;
+            animation: photoGlow 3s infinite;
+        }
+
+        .intro-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .photo-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotateHearts 20s infinite linear;
+        }
+
+        @keyframes rotateHearts {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .photo-heart {
+            position: absolute;
+            font-size: 25px;
+            color: #d8b5ff;
+        }
+
+        .intro-screen h1 {
+            color: #8e44ad;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(142, 68, 173, 0.3);
+            animation: titlePulse 2s infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .love-letter {
+            color: #6c3483;
+            font-size: 1.35em;
+            line-height: 2.2;
+            margin: 35px 0;
+            text-align: left;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(232, 218, 255, 0.6), rgba(243, 229, 245, 0.6));
+            border-radius: 20px;
+            border-left: 6px solid #d8b5ff;
+            box-shadow: inset 0 0 30px rgba(216, 181, 255, 0.3), 0 10px 30px rgba(142, 68, 173, 0.3);
+            position: relative;
+        }
+
+        .love-letter::before {
+            content: '💜';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.25;
+            animation: heartPulse 2s infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); opacity: 0.25; }
+            50% { transform: scale(1.1); opacity: 0.4; }
+        }
+
+        .love-letter p {
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #8e44ad;
+            font-size: 1.5em;
+            margin-top: 35px;
+            font-weight: bold;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #c39bd3, #8e44ad, #9b59b6);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            border-radius: 50px;
+            font-size: 1.6em;
+            cursor: pointer;
+            margin-top: 35px;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(142, 68, 173, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .start-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(142, 68, 173, 0.7);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(142, 68, 173, 0.5);
+            padding: 50px;
+            border: 4px solid #d8b5ff;
+            display: none;
+            position: relative;
+            z-index: 10;
+        }
+
+        .container.active {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7, #f3e5f5);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(142, 68, 173, 0.2);
+            position: relative;
+        }
+
+        .header::before,
+        .header::after {
+            content: '✨';
+            position: absolute;
+            font-size: 30px;
+            animation: sparkleMove 3s infinite;
+        }
+
+        .header::before {
+            top: 20px;
+            left: 30px;
+        }
+
+        .header::after {
+            top: 20px;
+            right: 30px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sparkleMove {
+            0%, 100% { transform: translateY(0px); opacity: 1; }
+            50% { transform: translateY(-10px); opacity: 0.5; }
+        }
+
+        h1 {
+            color: #8e44ad;
+            font-size: 2.8em;
+            text-shadow: 3px 3px 6px rgba(142, 68, 173, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #9b59b6;
+            font-style: italic;
+            font-size: 1.4em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to right, #f3e5f5, #e8daef);
+            border-radius: 25px;
+            margin: 30px 0;
+            overflow: hidden;
+            border: 3px solid #d8b5ff;
+            box-shadow: inset 0 3px 8px rgba(142, 68, 173, 0.3), 0 5px 15px rgba(142, 68, 173, 0.2);
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '💜';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            z-index: 1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e0c3fc, #c39bd3, #8e44ad, #9b59b6);
+            width: 0%;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            min-height: 650px;
+            background: linear-gradient(to bottom, 
+                #e8daef 0%, 
+                #d7bde2 25%, 
+                #c39bd3 50%, 
+                #af7ac5 75%,
+                #9b59b6 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 25px 0;
+            border: 4px dashed #8e44ad;
+            box-shadow: inset 0 0 40px rgba(142, 68, 173, 0.3), 0 10px 30px rgba(142, 68, 173, 0.3);
+        }
+
+        .butterfly {
+            position: absolute;
+            font-size: 30px;
+            animation: butterflyFly 15s infinite ease-in-out;
+        }
+
+        @keyframes butterflyFly {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -30px) rotate(10deg); }
+            50% { transform: translate(100px, 0) rotate(-10deg); }
+            75% { transform: translate(50px, 30px) rotate(10deg); }
+        }
+
+        .decorative-hearts {
+            position: absolute;
+            font-size: 35px;
+            opacity: 0.4;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(15deg); }
+        }
+
+        .treasure-point {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #d8b5ff, #c39bd3, #8e44ad);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 5px solid #fff;
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.6);
+            font-size: 30px;
+            position: relative;
+        }
+
+        .treasure-point::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #d8b5ff;
+            opacity: 0;
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .treasure-point:hover:not(.locked) {
+            transform: scale(1.3) rotate(15deg);
+            box-shadow: 0 10px 35px rgba(142, 68, 173, 0.8);
+        }
+
+        .treasure-point.unlocked {
+            background: linear-gradient(135deg, #bb8fce, #9b59b6, #8e44ad);
+            animation: pulse 2.5s infinite, glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 6px 20px rgba(142, 68, 173, 0.6); }
+            50% { box-shadow: 0 6px 35px rgba(155, 89, 182, 1), 0 0 40px rgba(216, 181, 255, 0.8); }
+        }
+
+        .treasure-point.locked {
+            background: linear-gradient(135deg, #bdc3c7, #95a5a6);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(142, 68, 173, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .modal-content {
+            background: linear-gradient(to bottom, #ffffff, #faf7fc, #f3e5f5);
+            padding: 60px;
+            border-radius: 25px;
+            max-width: 850px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 30px 90px rgba(142, 68, 173, 0.8), 0 0 100px rgba(216, 181, 255, 0.5);
+            border: 4px solid #d8b5ff;
+            animation: modalZoom 0.5s ease-out;
+        }
+
+        @keyframes modalZoom {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #d8b5ff, #c39bd3, #8e44ad, #c39bd3, #d8b5ff);
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderGlow 3s infinite;
+            background-size: 300% 300%;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .modal-content h2 {
+            color: #8e44ad;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(142, 68, 173, 0.2);
+        }
+
+        .content-layout {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .content-layout {
+                flex-direction: column;
+            }
+        }
+
+        .photo-section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 40px;
+            cursor: pointer;
+            color: #8e44ad;
+            background: rgba(216, 181, 255, 0.3);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #d8b5ff;
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #c39bd3 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #d8b5ff;
+            color: white;
+            font-size: 1.4em;
+            text-align: center;
+            padding: 0;
+            box-shadow: 0 15px 40px rgba(142, 68, 173, 0.4), 0 0 60px rgba(216, 181, 255, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: photoShine 4s infinite;
+        }
+
+        @keyframes photoShine {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+
+        .photo-placeholder img,
+        .photo-placeholder video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .memory-text {
+            color: #6c3483;
+            line-height: 2;
+            font-size: 1.15em;
+            text-align: left;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(232, 218, 255, 0.6), rgba(243, 229, 245, 0.6));
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(142, 68, 173, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.5);
+            border-left: 6px solid #d8b5ff;
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .memory-text::before {
+            content: '💜';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            opacity: 0.2;
+            animation: floatHeart 3s infinite;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .unlock-btn {
+            background: linear-gradient(135deg, #bb8fce, #8e44ad, #7d3c98);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            border-radius: 35px;
+            font-size: 1.3em;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(142, 68, 173, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .unlock-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .unlock-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .unlock-btn:hover {
+            background: linear-gradient(135deg, #af7ac5, #7d3c98, #6c3483);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(142, 68, 173, 0.7);
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #d8b5ff, #c39bd3, #8e44ad);
+            color: white;
+            border-radius: 25px;
+            margin-top: 30px;
+            box-shadow: 0 15px 50px rgba(142, 68, 173, 0.6);
+            position: relative;
+        }
+
+        .final-message::before {
+            content: '💜';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .heart {
+            color: #ffeaa7;
+            font-size: 2em;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+        }
+
+        .video-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 3px solid #d8b5ff;
+        }
+
+        .video-container h4 {
+            color: #8e44ad;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #f3e5f5;
+            box-shadow: inset 0 0 20px rgba(142, 68, 173, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .video-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            padding: 80px 20px;
+            text-align: center;
+            color: #8e44ad;
+        }
+
+        .video-placeholder-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .video-fullscreen-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-fullscreen-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .video-fullscreen-content {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+        }
+
+        .video-fullscreen-content video {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-fullscreen-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: rgba(142, 68, 173, 0.9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .video-fullscreen-close:hover {
+            background: #8e44ad;
+            transform: rotate(90deg);
+        }
+
+        .video-click-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(142, 68, 173, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #point1 { top: 10%; left: 15%; }
+        #point2 { top: 15%; left: 50%; }
+        #point3 { top: 10%; left: 80%; }
+        #point4 { top: 30%; left: 25%; }
+        #point5 { top: 35%; left: 65%; }
+        #point6 { top: 55%; left: 15%; }
+        #point7 { top: 50%; left: 50%; }
+        #point8 { top: 55%; left: 80%; }
+        #point9 { top: 75%; left: 30%; }
+        #point10 { 
+            top: 80%; 
+            left: 70%; 
+            background: linear-gradient(135deg, #f9e79f, #f4d03f, #f39c12); 
+            font-size: 40px; 
+            width: 85px; 
+            height: 85px;
+            animation: pulse 2s infinite, treasureGlow 2s infinite;
+        }
+
+        @keyframes treasureGlow {
+            0%, 100% { box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6); }
+            50% { box-shadow: 0 10px 40px rgba(243, 156, 18, 1), 0 0 50px rgba(249, 231, 159, 0.8); }
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: sparkle 2.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f3e5f5;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #c39bd3, #8e44ad);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #af7ac5, #7d3c98);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- PANTALLA DE SOBRE -->
+    <div class="envelope-screen" id="envelopeScreen">
+        <div class="envelope-container">
+            <div class="envelope" onclick="openEnvelope()">
+                <div class="envelope-decorations">
+                    <span class="envelope-heart" style="top: 10%; left: 10%; animation-delay: 0s;">💜</span>
+                    <span class="envelope-heart" style="top: 15%; right: 15%; animation-delay: 1s;">💕</span>
+                    <span class="envelope-heart" style="bottom: 20%; left: 20%; animation-delay: 0.5s;">💖</span>
+                    <span class="envelope-heart" style="bottom: 25%; right: 10%; animation-delay: 1.5s;">💝</span>
+                </div>
+                
+                <div class="envelope-photo">
+                    <!-- Reemplaza con: <img src="foto_nuestra.jpg" alt="Nosotros"> -->
+                    💜
+                </div>
+                
+                <div class="envelope-seal">💌</div>
+                <div class="envelope-text">Para Marina 💜</div>
+            </div>
+        </div>
+        <p class="open-instruction">✨ Haz clic en el sobre para abrirlo ✨</p>
+    </div>
+
+    <!-- PANTALLA DE INTRODUCCIÓN -->
+    <div class="intro-screen" id="introScreen">
+        <div class="corner-decoration top-left">✨</div>
+        <div class="corner-decoration top-right">💜</div>
+        <div class="corner-decoration bottom-left">💕</div>
+        <div class="corner-decoration bottom-right">✨</div>
+        
+        <div class="intro-photo">
+            <div class="photo-hearts">
+                <span class="photo-heart" style="top: 0%; left: 50%; transform: translate(-50%, -100%);">💜</span>
+                <span class="photo-heart" style="top: 25%; right: 0%; transform: translate(100%, -50%);">💕</span>
+                <span class="photo-heart" style="bottom: 0%; left: 50%; transform: translate(-50%, 100%);">💖</span>
+                <span class="photo-heart" style="top: 25%; left: 0%; transform: translate(-100%, -50%);">💝</span>
+            </div>
+            <!-- Reemplaza con: <img src="foto_nuestra.jpg" alt="Nosotros"> -->
+            💜
+        </div>
+        
+        <h1>Para Marina 💜</h1>
+        
+        <div class="love-letter">
+            <p><strong>Mi amor Hubi,</strong></p>
+            
+            <p>Escribo estas palabras porque a veces el corazón 9albi se llena tanto que necesita desbordarse sobre el papel. Quiero que sepas, por encima de todo, que te amo muchísimo.</p>
+            
+            <p>Sé que a veces el mundo parece grande y los kilómetros se sienten pesados, pero quiero decirte algo con total sinceridad: la distancia para mi no es nada comparada con el amor que te tengo. No importa cuántos mapas nos separen, mi pensamiento y mi corazón siempre encuentran el camino de vuelta hacia ti. Eres mi hogar, sin importar las coordenadas.</p>
+            
+            <p>Me encanta ver el esfuerzo que haces por aprender cosas nuevas, como el darija. Por eso, quiero decírtelo en las palabras que estás descubriendo:</p>
+            
+            <p>Para mí, siempre serás mi hubi habibati. Eres una mujer increíble; para mis ojos eres zwina, fena y ghzala. Me cautiva lo drayfa que eres, siempre con esa dulzura que te caracteriza, y no puedo dejar de decirte que estás titiza y bogossa. Eres la combinación perfecta de belleza interna y externa.</p>
+
+            <p>Recuerda siempre estas palabras: kanebghik bezaf. No son solo sonidos, es mi promesa de que te espero, de que te cuido a la distancia y de que mi amor por ti solo crece cada día más.</p>
+
+            <p>Este viaje que estás a punto de comenzar es un reflejo de nuestro amor: tiene altibajos, sorpresas, y al final, algo hermoso que nos espera. Porque al final de este camino, siempre estaremos juntos, sin importar la distancia.</p>
+            
+            <p>Te amo más de lo que las palabras pueden expresar, más de lo que la distancia puede medir, y más de lo que el tiempo puede cambiar.</p>
+            
+            <div class="signature">
+                Con todo mi amor,<br>
+                Brahim 💜
+            </div>
+        </div>
+        
+        <button class="start-btn" onclick="startJourney()">
+            <span style="position: relative; z-index: 1;">✨ Comenzar Nuestro Viaje ✨</span>
+        </button>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DEL MAPA -->
+    <div class="container" id="mapContainer">
+        <div class="header">
+            <h1>🗺️ Nuestro Mapa del Tesoro del Amor 💜</h1>
+            <p class="subtitle">Un viaje a través de 10 momentos inolvidables</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress">0/10</div>
+        </div>
+
+        <div class="map-container">
+            <span class="butterfly" style="top: 15%; left: 10%;">🦋</span>
+            <span class="butterfly" style="top: 40%; right: 15%; animation-delay: 3s;">🦋</span>
+            <span class="butterfly" style="bottom: 20%; left: 20%; animation-delay: 6s;">🦋</span>
+            
+            <span class="decorative-hearts" style="top: 5%; left: 5%;">💜</span>
+            <span class="decorative-hearts" style="top: 20%; right: 10%; animation-delay: 1s;">💕</span>
+            <span class="decorative-hearts" style="bottom: 15%; left: 10%; animation-delay: 2s;">💝</span>
+            <span class="decorative-hearts" style="bottom: 10%; right: 5%; animation-delay: 0.5s;">💖</span>
+            
+            <div class="treasure-point unlocked" id="point1" data-point="1">1️⃣</div>
+            <div class="treasure-point locked" id="point2" data-point="2">2️⃣</div>
+            <div class="treasure-point locked" id="point3" data-point="3">3️⃣</div>
+            <div class="treasure-point locked" id="point4" data-point="4">4️⃣</div>
+            <div class="treasure-point locked" id="point5" data-point="5">5️⃣</div>
+            <div class="treasure-point locked" id="point6" data-point="6">6️⃣</div>
+            <div class="treasure-point locked" id="point7" data-point="7">7️⃣</div>
+            <div class="treasure-point locked" id="point8" data-point="8">8️⃣</div>
+            <div class="treasure-point locked" id="point9" data-point="9">9️⃣</div>
+            <div class="treasure-point locked" id="point10" data-point="10">🏆</div>
+        </div>
+
+        <div id="completionMessage"></div>
+    </div>
+
+    <!-- MODALES PARA CADA PUNTO -->
+    <div class="modal" id="modal1">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(1)">×</button>
+            <h2>💜 Primer Recuerdo Especial</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="1.jpeg" alt="Recuerdo 1"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Aún guardo como un tesoro la primera foto tuya en mi móvil. Es mi favorita porque me 
+                        lleva al día en que llegaste al pueblo. Lo que más me enamoró fue ver cómo conectaste
+                         con los niños desde el primer segundo; verte jugar y hablar con ellos con tanto cariño 
+                         me llegó al corazón. Ese día no solo vi a una mujer zwina, vi la luz de tu alma y supe 
+                         que quería estar a tu lado."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(2)">
+                <span style="position: relative; z-index: 1;">Continuar el Viaje 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal2">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(2)">×</button>
+            <h2>💕 Segundo Momento Mágico</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="2.jpeg" alt="Recuerdo 2"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Cada vez que veo esta foto, mi 9albi se llena bezaf de alegría y de hub. 
+                        Es nuestra primera foto juntos y, al mirarla, vuelvo a sentir esa conexión tan especial 
+                        que tuve contigo desde el primer segundo.
+                        Es el recuerdo de donde empezó todo; esa imagen me recuerda lo drayfa y la luz tan 
+                        bonita que tienes. Estoy profundamente enamorado de tu personalidad y de tu forma de 
+                        ser. Esa foto significa muchísimo para mí; es mi tesoro más grande porque en ella está 
+                        guardado el comienzo de nuestra historia y el momento en que supe que eras tú a quien 
+                        quería."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(3)">
+                <span style="position: relative; z-index: 1;">Siguiente Tesoro 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal3">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(3)">×</button>
+            <h2>💖 Tercer Recuerdo Precioso</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="3.jpeg" alt="Recuerdo 3">
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Esa foto significa muchísimo para mí. Me recuerda a aquel mensaje tuyo: "Nos volveremos a ver, 
+                        cuídate mucho mientras tanto ❤️". Para mí, esa imagen es la prueba de que la distancia puede 
+                        separar nuestros cuerpos, pero nunca nuestros corazones.
+                        Eres mi hubi, mi fena y mi bogossa. No importa dónde estemos, siempre te diré: 
+                        kanebghik bezaf."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(4)">
+                <span style="position: relative; z-index: 1;">Descubrir Más 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal4">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(4)">×</button>
+            <h2>💝 Cuarto Momento Inolvidable</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="4a.jpeg" alt="Recuerdo 4"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Hay momentos en la vida que te marcan para siempre, y el instante de esta foto es uno 
+                        de ellos. Esa imagen significa tanto para mí porque captura el primer día en el que
+                         volviste a mirarme, mi amor, y en tus ojos encontré mi destino. Contigo he aprendido 
+                         que el amor verdadero no conoce fronteras ni distancias; eres mi hogar, sin importar
+                          en qué parte del mundo estemos."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(5)">
+                <span style="position: relative; z-index: 1;">Continuar 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal5">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(5)">×</button>
+            <h2>✨ Quinto Tesoro del Corazón</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="5a.jpeg" alt="Recuerdo 5"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Mitad del camino recorrido, Nuestro primer viaje juntos marcó un antes y un después para mí. Significa muchísimo 
+                        porque fue cuando me sentí más enamorado que nunca; no tengo palabras para explicar lo
+                         feliz que fui a tu lado. Esos días fueron, sin duda, los mejores de mi vida. Fue en ese
+                          tiempo cuando realmente pude conocer a fondo tu personalidad y admirar lo responsable
+                           y madura que eres. Estar contigo en ese viaje me confirmó que eres la mujer con la que
+                            quiero compartir todas mis aventuras."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(6)">
+                <span style="position: relative; z-index: 1;">Seguir Adelante 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal6">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(6)">×</button>
+            <h2>🌟 Sexto Momento Especial</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="6a.jpeg" alt="Recuerdo 6"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Esa foto me recuerda lo linda y buena que eres por dentro. Me hace muy feliz ver 
+                        la alegría en tus ojos ese día; se te veía tan libre y contenta que me llenaste el 
+                        corazón. Tus ojos lo dicen todo y no saben mentir: ese día vi lo hermosa que es tu 
+                        alma y solo quería verte siempre así de feliz."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(7)">
+                <span style="position: relative; z-index: 1;">Próximo Recuerdo 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal7">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(7)">×</button>
+            <h2>💗 Séptimo Recuerdo Hermoso</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="7.jpeg" alt="Recuerdo 7"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Esa es una de las mejores fotos que tengo. Me encanta ver lo linda y cariñosa que 
+                        estuviste con mi hijo; eso significa el mundo para mí. Sabes que él es lo más especial 
+                        de mi vida, y ver el amor que le tienes me enamora cada día más. Recuerda siempre que 
+                        te amo al infinito."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(8)">
+                <span style="position: relative; z-index: 1;">Avanzar 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal8">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(8)">×</button>
+            <h2>🌸 Octavo Tesoro de Amor</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="8.jpeg" alt="Recuerdo 8"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Dicen que la distancia hace al corazón más cariñoso, y yo soy la prueba 
+                        viviente. Cada día mi amor por ti crece más y más. Eres mi pensamiento al 
+                        despertar y mi sueño al dormir. Esa foto significa muchísimo para mí; nunca 
+                        olvidaré que, a pesar de la distancia y de estar mal de tu hombro, viniste a 
+                        verme. Ese gesto me demostró lo grande que es tu amor, te amo muchísimo."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(9)">
+                <span style="position: relative; z-index: 1;">Casi Llegamos 💜</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal9">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(9)">×</button>
+            <h2>🌹 Noveno Momento Precioso</h2>
+            <div class="content-layout">
+                <div class="photo-section">
+                    <div class="photo-placeholder">
+                        <img src="9.jpeg" alt="Recuerdo 9"> 
+                    </div>
+                </div>
+                <div class="message-section">
+                    <p class="memory-text">
+                        "Casi hemos llegado al final de este viaje, pero esto es solo el principio de 
+                        todo lo que viviremos juntos. Cada obstáculo que superamos nos hace más fuertes.
+                        Estoy tan orgulloso de nosotros y de nuestro amor.
+
+                        Esta foto es del último día, cuando tenías que volver. No sabes cuánto me dolió 
+                        ese momento; estaba muy triste por tu partida, pero al mismo tiempo me sentía el 
+                        hombre más feliz del mundo solo por haber estado a tu lado. Esa mezcla de 
+                        sentimientos me recordó que lo nuestro es real y que cada segundo contigo vale 
+                        la pena."
+                    </p>
+                </div>
+            </div>
+            <button class="unlock-btn" onclick="unlockNext(10)">
+                <span style="position: relative; z-index: 1;">¡Descubrir el Tesoro Final! 🏆</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal10">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal(10)">×</button>
+            <h2>🏆 ¡El Tesoro Final del Amor! 💜</h2>
+            <div class="photo-placeholder">
+                <img src="10.jpeg" alt="Nosotros"> 
+            </div>
+            <div class="final-message">
+                <h3>💜 Marina, Mi Amor Eterno 💜</h3>
+                <p style="font-size: 1.3em; line-height: 2; margin: 25px 0;">
+                    Has llegado al final de este mapa, pero este es solo el comienzo de nuestra verdadera aventura.
+                    <br><br>
+                    He creado este viaje para mostrarte que no importa cuántos kilómetros nos separen, 
+                    mi amor por ti cruza océanos, montañas y continentes.
+                    <br><br>
+                    Puedo hacer todo por ti, porque tú eres mi todo.
+                    <br><br>
+                    <strong style="font-size: 1.3em;">🎁 Tu Sorpresa Especial:</strong>
+                </p>
+            </div>
+            
+            <div class="video-container">
+                <h4>📹 Un Mensaje Desde Mi Corazón</h4>
+                <div class="video-wrapper" onclick="openVideoFullscreen('video1')">
+                    <!-- INSTRUCCIONES PARA GOOGLE DRIVE:
+                         1. Sube video_carta.mp4 a Google Drive
+                         2. Click derecho → Compartir → "Cualquiera con el enlace"
+                         3. Copia el ID del enlace (entre /d/ y /view)
+                         4. Reemplaza TU_VIDEO_ID_AQUI con ese ID
+                         5. Borra estos comentarios
+                    -->
+                    <iframe id="video1" 
+                            src="https://drive.google.com/file/d/1JjGhKV3DexxBf9kC4EyawdfJ5qzrx6fX/preview" 
+                            width="100%" 
+                            height="450" 
+                            allow="autoplay"
+                            style="border-radius: 15px; border: none;">
+                    </iframe>
+                    <!-- Si prefieres mantener el placeholder, usa esto:
+                    <div class="video-placeholder">
+                        <div class="video-placeholder-icon">🎥</div>
+                        <p style="font-size: 1.2em;">Aquí estará el video de Brahim leyendo su carta de amor</p>
+                        <p style="font-size: 0.9em; opacity: 0.7; margin-top: 10px;">
+                            Para añadir el video de Google Drive:<br>
+                            1. Sube el video a Drive<br>
+                            2. Compártelo como "Cualquiera con el enlace"<br>
+                            3. Copia el ID y reemplaza "TU_VIDEO_ID_AQUI"
+                        </p>
+                    </div>
+                    -->
+                    <!-- <div class="video-click-hint">🔍 Haz clic para ver en grande</div>-->
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <h4>💝 Nuestros Recuerdos Juntos</h4>
+                <div class="video-wrapper" onclick="openVideoFullscreen('video2')">
+                    <!-- INSTRUCCIONES PARA GOOGLE DRIVE:
+                         1. Sube video_fotos.mp4 a Google Drive
+                         2. Click derecho → Compartir → "Cualquiera con el enlace"
+                         3. Copia el ID del enlace (entre /d/ y /view)
+                         4. Reemplaza TU_VIDEO_ID_AQUI con ese ID
+                         5. Borra estos comentarios
+                    -->
+                    <iframe id="video2" 
+                            src="https://drive.google.com/file/d/1oeVHmK3aEDgXr6XijwbkkG1sjmNuOw2B/preview" 
+                            width="100%" 
+                            height="450" 
+                            allow="autoplay"
+                            style="border-radius: 15px; border: none;">
+                    </iframe>
+                    <!-- Si prefieres mantener el placeholder, usa esto:
+                    <div class="video-placeholder">
+                        <div class="video-placeholder-icon">📸</div>
+                        <p style="font-size: 1.2em;">Aquí estará el video con todas nuestras fotos especiales</p>
+                        <p style="font-size: 0.9em; opacity: 0.7; margin-top: 10px;">
+                            Para añadir el video de Google Drive:<br>
+                            1. Sube el video a Drive<br>
+                            2. Compártelo como "Cualquiera con el enlace"<br>
+                            3. Copia el ID y reemplaza "TU_VIDEO_ID_AQUI"
+                        </p>
+                    </div>
+                    -->
+                    <!-- <div class="video-click-hint">🔍 Haz clic para ver en grande</div> -->
+                </div>
+            </div>
+            
+            <div class="final-message" style="margin-top: 30px;">
+                <p style="font-size: 1.2em; line-height: 2;">
+                    La distancia es solo un número, pero mi amor por ti es infinito.
+                    <br><br>
+                    <span class="heart">💜</span> 
+                    Eternamente tuyo, 
+                    <span class="heart">💜</span>
+                    <br>
+                    <strong style="font-size: 1.5em;">Brahim</strong>
+                    <br><br>
+                    <span style="font-size: 0.95em; opacity: 0.95;">
+                    P.D.: Cada día que pasa es un día menos para volver a abrazarte.
+                    Te amo más de lo que las palabras pueden expresar. 💜✨
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY PARA VIDEOS EN PANTALLA COMPLETA -->
+    <div class="video-fullscreen-overlay" id="videoFullscreen">
+        <div class="video-fullscreen-content">
+            <button class="video-fullscreen-close" onclick="closeVideoFullscreen()">×</button>
+            <video id="fullscreenVideo" controls autoplay></video>
+        </div>
+    </div>
+
+
+    <script>
+        let unlockedPoints = 1;
+        const totalPoints = 10;
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💜', '💕', '💖', '💝', '💗'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelopeScreen').style.display = 'none';
+            document.getElementById('introScreen').classList.add('active');
+        }
+
+        function startJourney() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('mapContainer').classList.add('active');
+            createSparkles();
+        }
+
+        function createSparkles() {
+            const mapContainer = document.querySelector('.map-container');
+            for (let i = 0; i < 25; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2.5 + 's';
+                mapContainer.appendChild(sparkle);
+            }
+        }
+
+        function openModal(pointNumber) {
+            const point = document.getElementById(`point${pointNumber}`);
+            if (point.classList.contains('locked')) {
+                return;
+            }
+            document.getElementById(`modal${pointNumber}`).classList.add('active');
+        }
+
+        function closeModal(pointNumber) {
+            document.getElementById(`modal${pointNumber}`).classList.remove('active');
+        }
+
+        function unlockNext(nextPoint) {
+            if (nextPoint <= totalPoints) {
+                const nextElement = document.getElementById(`point${nextPoint}`);
+                nextElement.classList.remove('locked');
+                nextElement.classList.add('unlocked');
+                unlockedPoints = nextPoint;
+                updateProgress();
+                
+                closeModal(nextPoint - 1);
+                
+                if (nextPoint === totalPoints) {
+                    showCompletionMessage();
+                }
+            }
+        }
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progress');
+            const percentage = (unlockedPoints / totalPoints) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${unlockedPoints}/${totalPoints}`;
+        }
+
+        function showCompletionMessage() {
+            const message = document.getElementById('completionMessage');
+            message.innerHTML = `
+                <div class="final-message" style="margin-top: 25px;">
+                    <h3>🎉 ¡Felicidades, Marina! 🎉</h3>
+                    <p style="font-size: 1.2em; line-height: 1.8;">
+                    Has completado todo el mapa del tesoro del amor. 
+                    ¡Haz clic en el trofeo dorado para descubrir tu sorpresa final!
+                    <br><br>
+                    Con todo mi amor, Brahim 💜
+                    </p>
+                </div>
+            `;
+        }
+
+        function openVideoFullscreen(videoId) {
+            const sourceVideo = document.getElementById(videoId);
+            if (!sourceVideo) return;
+            
+            const fullscreenVideo = document.getElementById('fullscreenVideo');
+            const overlay = document.getElementById('videoFullscreen');
+            
+            fullscreenVideo.src = sourceVideo.querySelector('source').src;
+            fullscreenVideo.currentTime = sourceVideo.currentTime;
+            
+            overlay.classList.add('active');
+            
+            sourceVideo.pause();
+        }
+
+        function closeVideoFullscreen() {
+            const fullscreenVideo = document.getElementById('fullscreenVideo');
+            const overlay = document.getElementById('videoFullscreen');
+            
+            fullscreenVideo.pause();
+            fullscreenVideo.src = '';
+            
+            overlay.classList.remove('active');
+        }
+
+        document.querySelectorAll('.treasure-point').forEach(point => {
+            point.addEventListener('click', function() {
+                const pointNumber = this.dataset.point;
+                openModal(pointNumber);
+            });
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        document.getElementById('videoFullscreen').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideoFullscreen();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideoFullscreen();
+            }
+        });
+
+        createFloatingHearts();
+        createStars();
+        updateProgress();
+    </script>
+</body>
+</html>
